@@ -8,7 +8,7 @@ Rather than relying solely on high-level abstractions or prompt-only wrappers, t
 
 ## Where to Start
 
-No prior AI knowledge is assumed. Follow [`ROADMAP.md`](./ROADMAP.md): a 21-step learning path in a fixed order, with the basic vocabulary (LLM, token, agent, MCP, harness…) explained as it appears. Some steps have no code folder (vocabulary, prompting, working with Claude Code, security reading); the roadmap covers those too.
+No prior AI knowledge is assumed. Follow [`ROADMAP.md`](./ROADMAP.md): a 23-step learning path in a fixed order, with the basic vocabulary (LLM, token, agent, MCP, harness…) explained as it appears. Some steps have no code folder (vocabulary, prompting, working with Claude Code, security reading); the roadmap covers those too.
 
 ---
 
@@ -20,11 +20,11 @@ The repository is organized as a lightweight TypeScript monorepo divided into CL
 | :------------------------------- | :-------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- | :----------- | :------------ |
 | **01. Node CLI Basics**          | `packages/01-node-cli-basics`     | `tsx` runtime, `.env` secret handling, `node:fs/promises`, interactive stdin/stdout loops.                                                           | 3 | `[ ]` Planned |
 | **02. Runtime Contracts**        | `packages/02-zod-schemas`         | Strict runtime JSON validation with **Zod**, `.describe()` metadata for LLMs, safe parsing, and error recovery.                                      | 4 | `[ ]` Planned |
-| **03. Raw LLM APIs**             | `packages/03-raw-llm-api`         | Stateless message history management, manual `tool_use` execution loops, token budgeting, and prompt caching.                                        | 7 | `[ ]` Planned |
-| **04. Custom MCP Server**        | `packages/04-custom-mcp-server`   | Building local tools and context providers using the **MCP TypeScript SDK** connected to local dev workflows.                                        | 8–11 | `[ ]` Planned |
-| **05. Mini Coding Harness**      | `packages/05-mini-coding-harness` | Custom agentic loop from scratch: file/bash tools, sandboxed execution, human-in-the-loop (`y/N`) gates, and context compaction.                     | 12–13 | `[ ]` Planned |
-| **06. Generative UI Playground** | `apps/06-genui-playground`        | React / Next.js + **Vercel AI SDK**: HTTP streaming, _Invisible AI_ structured extraction, dynamic component rendering, and AG-UI / WebMCP patterns. | 14–17 | `[ ]` Planned |
-| **07. Production RAG & Evals**   | `apps/07-rag-and-evals-app`       | Document chunking, embeddings with **Supabase `pgvector`**, OWASP LLM guardrails, and CI/CD regression testing with **Promptfoo**.                   | 18–21 | `[ ]` Planned |
+| **03. Raw LLM APIs**             | `packages/03-raw-llm-api`         | Stateless message history management, manual `tool_use` execution loops, token budgeting, and prompt caching.                                        | 7–9 | `[ ]` Planned |
+| **04. Custom MCP Server**        | `packages/04-custom-mcp-server`   | Building local tools and context providers using the **MCP TypeScript SDK** connected to local dev workflows.                                        | 12–14 | `[ ]` Planned |
+| **05. Mini Coding Harness**      | `packages/05-mini-coding-harness` | Custom agentic loop from scratch: file/bash tools, sandboxed execution, human-in-the-loop (`y/N`) gates, and context compaction.                     | 15–16 | `[ ]` Planned |
+| **06. Generative UI Playground** | `apps/06-genui-playground`        | React / Next.js + **Vercel AI SDK**: HTTP streaming, _Invisible AI_ structured extraction, dynamic component rendering, and a human-approval UI (AG-UI / WebMCP only as optional reading). | 17–19 | `[ ]` Planned |
+| **07. Production RAG & Evals**   | `apps/07-rag-and-evals-app`       | Document chunking, embeddings and retrieval written by hand (Supabase `pgvector` optional), OWASP LLM guardrails, and local regression evals with **Promptfoo**. | 20–22 | `[ ]` Planned |
 
 Module numbers are the order in which to build them: `03` teaches the raw model API, `04` gives the "tool" concept a standard shape (MCP), `05` combines both into a full agent loop, and `06`–`07` bring all of it into a web product.
 
@@ -35,11 +35,11 @@ Module numbers are the order in which to build them: `03` teaches the raw model 
 | 0     | AI foundations: mental model of an LLM, prompting, context engineering | 1–2           | —          |
 | 1     | Foundations: TypeScript outside the browser, runtime validation        | 3–4           | 01, 02     |
 | 2     | Working well with an agent: Claude Code, hooks, skills, subagents      | 5–6           | `.claude/` |
-| 3     | Talking to an LLM from scratch                                         | 7             | 03         |
-| 4     | Tools for agents: MCP, agent-friendly APIs, sharing with a team        | 8–11          | 04         |
-| 5     | Agents: security basics and the coding harness                         | 12–13         | 05         |
-| 6     | AI inside a web product: streaming, Generative UI, human-in-the-loop   | 14–17         | 06         |
-| 7     | Knowledge, quality and production: RAG, evals, security, CI            | 18–21         | 07         |
+| 3     | Talking to an LLM from scratch: raw API, tool loop, cost               | 7–9           | 03         |
+| 4     | MCP: using one, basic security, building, tool quality, sharing        | 10–14         | 04         |
+| 5     | Agents: designing and building the coding harness                      | 15–16         | 05         |
+| 6     | AI inside a web product: streaming, structured output, approval UI     | 17–19         | 06         |
+| 7     | Knowledge, quality and close: embeddings, RAG, evals, costs, security  | 20–23         | 07         |
 
 ---
 
@@ -56,9 +56,9 @@ Each module in this repository follows three engineering constraints:
 ## Tech Stack
 
 - **Language & Runtime:** TypeScript (strict mode), Node.js, `tsx`
-- **Validation & Protocols:** Zod, Model Context Protocol (`@modelcontextprotocol/sdk`), AG-UI / WebMCP concepts
-- **AI Orchestration & UI:** Anthropic / Gemini / OpenAI SDKs, Vercel AI SDK, React / Next.js
-- **Data, Testing & Verification:** Supabase (`pgvector`), Promptfoo (LLM Evals), Playwright MCP
+- **Validation & Protocols:** Zod, Model Context Protocol (`@modelcontextprotocol/server`, SDK v2); AG-UI / WebMCP as optional reading (WebMCP is experimental)
+- **AI Orchestration & UI:** Anthropic SDK (`@anthropic-ai/sdk`), Vercel AI SDK, React / Next.js
+- **Data, Testing & Verification:** Promptfoo (LLM Evals), Playwright MCP; Supabase (`pgvector`) optional
 
 ---
 
@@ -66,9 +66,9 @@ Each module in this repository follows three engineering constraints:
 
 ### Prerequisites
 
-- Node.js (v20+ recommended)
-- `pnpm` (or `npm`)
-- Access to an LLM: an API key from a provider (Anthropic, Google Gemini, or OpenAI), or the URL and token of an LLM gateway
+- Node.js 22 LTS or higher (Node 20 is end-of-life, and the MCP Inspector needs a recent Node 22+)
+- `npm`
+- Access to Claude: an Anthropic API key, or the URL and token of an Anthropic-compatible LLM gateway
 
 ### Installation
 
